@@ -167,7 +167,7 @@ bool enregistrer(CelluleMemoire *mem, int taille, uint64_t ctx, uint64_t auteur,
 int main(int argc, char **argv) {
     uint64_t t0 = temps_monotone_us();
     CelluleMemoire mem[TAILLE_MEMOIRE] = {0};
-    uint64_t auteur = 0x19810913ULL, gen = 0;
+    uint64_t auteur = 0x4E485232303236ULL, gen = 0;
     demarrer_anneau(mem, TAILLE_MEMOIRE, &gen);
     if (argc < 2) return 1;
 
