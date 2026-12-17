@@ -1,0 +1,24 @@
+name: CI — Noyau Harmonique Resilient
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependances systeme
+        run: sudo apt-get update && sudo apt-get install -y clang sqlite3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compiler et tester le coeur C11
+        run: make build && make test && make sanitize
+      - name: Verifier SQLite et scripts Python
+        run: |
+          make init-db
+          python3 -m py_compile csp_symbiotic/bridge_c11.py csp_symbiotic/export_training_data.py csp_symbiotic/mcp_server.py
