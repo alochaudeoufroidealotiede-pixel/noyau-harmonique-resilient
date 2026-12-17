@@ -1,6 +1,6 @@
 CC      ?= clang
-CFLAGS  ?= -O2 -Wall -Wextra -std=c11
-SANFLAGS = -g -O1 -Wall -Wextra -std=c11 -fsanitize=address,undefined
+CFLAGS  ?= -O2 -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L
+SANFLAGS = -g -O1 -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined
 TARGET   = noyau_harmonique
 SRC      = noyau_harmonique.c
 DB       = memoire.db
