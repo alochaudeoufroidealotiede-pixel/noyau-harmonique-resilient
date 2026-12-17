@@ -11,22 +11,22 @@ SCHEMA   = csp_symbiotic/schema.sql
 all: build
 
 build:
-$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
 sanitize:
-$(CC) $(SANFLAGS) $(SRC) -o $(TARGET)_san
+	$(CC) $(SANFLAGS) $(SRC) -o $(TARGET)_san
 
 test: build
-chmod +x test_resilience.sh
-./test_resilience.sh
+	chmod +x test_resilience.sh
+	./test_resilience.sh
 
 init-db:
-rm -f $(DB)
-sqlite3 $(DB) < $(SCHEMA)
-@echo "Base $(DB) initialisee avec succes."
+	rm -f $(DB)
+	sqlite3 $(DB) < $(SCHEMA)
+	@echo "Base $(DB) initialisee avec succes."
 
 run-cortex: init-db
-python3 csp_symbiotic/symbiotic_core.py
+	python3 csp_symbiotic/symbiotic_core.py
 
 clean:
-rm -f $(TARGET) $(TARGET)_san $(DB)
+	rm -f $(TARGET) $(TARGET)_san $(DB)
