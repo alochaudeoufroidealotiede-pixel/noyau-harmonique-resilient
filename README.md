@@ -1,67 +1,34 @@
-# Noyau Harmonique Résilient (NHR)
+# Noyau Harmonique Résilient (NHR) & Protocole Symbiotique Causal (CSP v2.0)
 
-![Tests & Résilience](https://shields.io)
-![Licence](https://shields.io)
-![Langage](https://shields.io)
+![Architecture Symbiotique](csp_symbiotic/assets/architecture.svg)
 
-**Noyau Harmonique Résilient (NHR)** est un moteur décisionnel expérimental ultra-léger écrit en **C11 pur** (sans allocation dynamique, empreinte fixe de **3 Ko en RAM**). Il est conçu pour encadrer l'autonomie logicielle par des règles mathématiques d'équité, de traçabilité et d'auto-guérison matérielle.
+**Noyau Harmonique Résilient (NHR)** est une architecture hybride open source dédiée à la fiabilité des systèmes d'intelligence artificielle et à l'équilibre homme-machine. Elle associe un **cœur décisionnel ultra-frugal en C11** (3 Ko RAM) à un **cortex d'auto-réparation causale (CSP v2.0)** propulsé par SQLite, le solveur formel Z3 et un sas d'arbitrage humain cryptographique.
 
----
+## Architecture à Deux Étages
 
-## Architecture & Principes Fondateurs
+1. **Étage 1 — Le Cœur Frugal (`noyau_harmonique.c` | C11 pur, 3 Ko RAM)**
+   * **Mémoire fractale & paternité (FNV-1a) :** Table statique de 128 cellules verrouillant les invariants fondateurs (`DRAPEAU_INVIOLABLE`).
+   * **Anneau miroir & rétrospective (CRC32) :** Sauvegarde circulaire sur 4 générations avec auto-guérison instantanée et retour arrière (`--rollback`).
+   * **Arbitrage économique :** Cache déterministe (< 1 ms) évitant les calculs lourds inutiles.
 
-```text
-[ Requête / Contexte ]
-         │
-         ▼
-┌───────────────────────────────────────────────────────────┐
-│ 1. MÉMOIRE FRACTALE & PATERNITÉ (FNV-1a 64 bits)           │
-│    • Vérification de la signature d'origine               │
-│    • Protection des règles fondatrices (INVIOLABLE)       │
-└────────┬──────────────────────────────────────────┬───────┘
-         │ (Hit local : 1 cycle)                    │ (Miss : inédit)
-         ▼                                          ▼
-┌────────────────────────┐              ┌───────────────────────────┐
-│ Résolution immédiate   │              │ 2. ARBITRAGE ÉCONOMIQUE   │
-│ • 0 token dépensé      │              │    Énergie vs Tokens IA   │
-│ • Latence < 1 ms       │              │    • Validation budget    │
-└────────┬───────────────┘              └───────────┬───────────────┘
-         │                                          │
-         ▼                                          ▼
-┌───────────────────────────────────────────────────────────┐
-│ 3. ANNEAU MIROIR & RÉTROSPECTIVE (CRC32 + 4 Générations)  │
-│    • Auto-guérison en cas de coupure ou corruption        │
-│    • Détection de boucle & retour arrière (--rollback)    │
-└───────────────────────────────────────────────────────────┘
-```
+2. **Étage 2 — Le Cortex Symbiotique (`csp_symbiotic/` | Python, SQLite WAL & Z3)**
+   * **Vérification formelle & Redteam :** Chaque nouvelle donnée ou équation est auditée mathématiquement avant d'être validée (`certainty >= 0.9999`).
+   * **Patrimoine évolutif (`evolution_archive`) :** Les erreurs détectées ne sont jamais détruites mais archivées avec respect comme leçons historiques pour guider l'évolution future.
+   * **Quarantaine & régulation sobre :** Isolation récursive des branches contaminées avec mise en veille énergétique immédiate.
+   * **Sas d'arbitrage humain :** Aucune réécriture majeure n'est exécutée sans la signature cryptographique de l'orchestrateur humain (conforme à la **Loi 25** au Québec et à l'**EU AI Act**).
 
-### Les 5 piliers techniques
-1. **Causalité harmonique :** Évaluation proactive qui rejette les actions à somme nulle ($\Delta U < 0$) et prévient la saturation matérielle.
-2. **Intériorité & Compaction fractale :** Table statique de 128 cellules (3 072 octets) fusionnant les expériences validées tout en verrouillant les invariants (`DRAPEAU_INVIOLABLE`).
-3. **Paternité incontournable :** Chaque cellule est scellée par un hachage FNV-1a liant l'identifiant d'origine, le contexte et l'action. Toute altération invalide immédiatement la cellule.
-4. **Auto-guérison & Rétrospective :** Sauvegarde circulaire sur 4 générations (`miroir_ring_0.bin` à `3.bin`) avec contrôle d'intégrité CRC32, mise en quarantaine des dérives et retour arrière (`--rollback`).
-5. **Arbitrage économique (Énergie / Tokens) :** Agit comme un cache déterministe pour éviter de solliciter des modèles lourds sur des problèmes déjà résolus.
+## Démarrage Rapide
 
----
-
-## Compilation & Banc d'essai automatisé
-
+### 1. Compiler et tester le cœur C11
 ```bash
-# Compiler le noyau et exécuter la suite de tests (coupure de courant, corruption, rollback)
 clang -O2 -Wall -Wextra -std=c11 noyau_harmonique.c -o noyau_harmonique && ./test_resilience.sh
 ```
 
-### Utilisation en ligne de commande (CLI)
+### 2. Initialiser le cortex symbiotique (CSP v2.0)
+```bash
+sqlite3 memoire.db < csp_symbiotic/schema.sql
+python3 csp_symbiotic/symbiotic_core.py
+```
 
-| Commande | Rôle | Exemple de sortie JSON |
-| :--- | :--- | :--- |
-| `./noyau_harmonique --init` | Initialise l'anneau miroir et scelle l'invariant de base | `{"status":"initialized","generation":1}` |
-| `./noyau_harmonique --learn "<ctx>" <act> <score>` | Enregistre et scelle une nouvelle règle validée | `{"learned":true,"generation":2}` |
-| `./noyau_harmonique --query "<ctx>" <budget>` | Interroge la mémoire locale ou arbitre la dépense de tokens | `{"hit":true,"action":42,"latency_us":246}` |
-| `./noyau_harmonique --rollback <recul>` | Restaure une génération saine antérieure (1 à 3) | `{"rollback":true,"generation":2}` |
-| `./noyau_harmonique --status` | Affiche l'état actif et lance l'auto-guérison si besoin | `{"generation":2,"active":2,"inviolable":1}` |
-
----
-
-## Prudence & Cadre d'utilisation
-Ce projet est une **architecture de recherche et d'expérimentation** distribuée sous licence **MIT** (Copyright 2026 Bruno C.). Il propose des garde-fous mathématiques pour la régulation de ressources et la résilience logicielle, sans se substituer au discernement ni à la responsabilité humaine.
+## Licence & Cadre d'Utilisation
+Distribué sous licence **MIT** (Copyright 2026 Bruno C.). Ce projet constitue une architecture de recherche visant à encadrer l'autonomie logicielle par des garde-fous mathématiques et un contrôle humain effectif.
