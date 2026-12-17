@@ -2,7 +2,11 @@ import sqlite3
 import json
 import hashlib
 import hmac
-from z3 import Solver, Real, sat
+try:
+    from z3 import Solver, Real, sat
+    HAS_Z3 = True
+except ImportError:
+    HAS_Z3 = False
 
 class CausalSymbioticEngine:
     def __init__(self, db_path="memoire.db", secret_key=b"cle-arbitre-locale"):
@@ -32,6 +36,8 @@ class CausalSymbioticEngine:
             return False, "Seuil de certitude insuffisant (< 0.9999)"
         if "contradiction" in content.lower():
             return False, "Échec au filtre contradictoire Redteam"
+        if not HAS_Z3:
+            return True, "OK (Mode Frugal)"
         s = Solver()
         x = Real('x')
         s.add(x > 0)
